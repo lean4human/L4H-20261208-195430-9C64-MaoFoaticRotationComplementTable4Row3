@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-195430-9C64-MaoFoaticRotationComplementTable4Row3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $N\\ge 1$ and $p\\in S_N$, acting on $\\{1,\\ldots,N\\}$. Write $[P]$ for the integer indicator of $P$, and set $A(p)=[p(1)=1]$, $B(p)=[p(N)=N]$, and $K(p)=[p(N)=1]$.\n\nLet $F$ be the Foata bijection obtained by starting each cycle at its maximum, ordering the cycles by increasing maxima, and erasing the parentheses. In one-line notation, let $R$ reverse positions and $C$ replace each value $a$ by $N+1-a$. Put $Q^2=C\\circ R$ and $T=C\\circ F^{-1}\\circ Q^2\\circ F$.\n\nFor the function $f(p)=-B(p)-K(p)$, does the following identity hold for every $N\\ge 1$ and every $p\\in S_N$?\n\n$$A(p)-B(p)=f(p)-f(T(p)).$$",
+          "title": "Mao’s Foatic telescoping conjecture for rotation–complement (Table 4, row 3)",
+          "value": "The formula expresses the difference of the first and last fixed-point indicators as the change in a specified integer-valued function. Summing the identity around any rotation–complement orbit gives an average difference of zero."
+        },
+        "zh": {
+          "statement": "设 $N\\ge 1$，且 $p\\in S_N$ 为 $\\{1,\\ldots,N\\}$ 上的排列。用 $[P]$ 表示命题 $P$ 的整数指示值，定义 $A(p)=[p(1)=1]$、$B(p)=[p(N)=N]$、$K(p)=[p(N)=1]$。\n\n令 $F$ 为 Foata 双射。把每个循环的最大元素放在首位，按各循环的最大元素递增排列，再去掉括号。在单行记法中，$R$ 反转位置顺序，$C$ 把每个值 $a$ 替换为 $N+1-a$。令 $Q^2=C\\circ R$，并令 $T=C\\circ F^{-1}\\circ Q^2\\circ F$。\n\n对函数 $f(p)=-B(p)-K(p)$，以下恒等式是否对每个 $N\\ge 1$ 和每个 $p\\in S_N$ 都成立？\n\n$$A(p)-B(p)=f(p)-f(T(p)).$$",
+          "title": "Mao 的旋转后补置 Foatic 望远镜恒等式猜想（表 4 第 3 行）",
+          "value": "该恒等式把首末位置的不动点指示值之差写成指定整数值函数在一步作用前后的差。沿旋转后补置的任一轨道求和，可得该指示值之差的轨道平均为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Mao"
+        ],
+        "locator": "§7, Table 4 row 3 and caption, pp. 35–36. Definitions 2.4 and 2.8–2.11 fix the notation and the order of the maps. Lemma 4.1 fixes the sign of the telescoping identity.",
+        "path": "README.md",
+        "prior_credit": "Peter Mao proposed this explicit telescoping function and reported exact checks at sizes 4, 5, 6 and 7. TrureTuring proved the full pointwise identity for every positive size in MaoFoaticTableFour.table4_row3.",
+        "revision": "321ab762aa6a2bdad648e1c2686a394b22534c24",
+        "sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772"
+      },
+      "state": "preparing",
+      "target_digest": "2ccaeb4643acb98f8991a713b38289e87c986f78dd790fdbe4e8e5b1f0b77ee3"
+    }
+  }
 }
