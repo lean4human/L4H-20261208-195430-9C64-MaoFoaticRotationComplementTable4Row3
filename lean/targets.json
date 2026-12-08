@@ -24,6 +24,30 @@
           "value": "该恒等式把首末位置的不动点指示值之差写成指定整数值函数在一步作用前后的差。沿旋转后补置的任一轨道求和，可得该指示值之差的轨道平均为零。"
         }
       },
+      "review": {
+        "boundary_cases": "At N=1 both fixed-point indicators and K are one, all maps fix the unique permutation, and both sides are zero.",
+        "correspondence": {
+          "conclusion": "The integer endpoint difference is the specified signed difference f(p)−f(T(p)) for f=−B−K.",
+          "correspondence": "Fin(n+1) is the ordered label set shifted down by one. The word and inverse on the rotated input agree with the paper definitions.",
+          "definitions": "Definitions 2.4 and 2.8–2.11 fix the canonical cycle word, the indicators and the order of the Foatic action.",
+          "hypotheses": "Any positive size and any permutation on that label set.",
+          "reviewer": "site-review-nPVTEB6IfMkLyY2IOIx9UkuELjQ--8p8KYFDe0nwbpk",
+          "scope": "Full pointwise statement of row 3. The orbit-average statement follows from the telescoping identity.",
+          "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7 pp. 35–36, Table 4 row 3 and caption. https://arxiv.org/html/2610.40882v1#S7.T4.3.4"
+        },
+        "dependencies": "The target imports Mathlib cycle, ordering and finite-reversal definitions. The complete proof was independently compiled with TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+        "domains": "All permutations of the finite ordered label sets of positive sizes, with integer statistics.",
+        "evidence": {
+          "audit_sha256": "b74be2e2fb72ba352b753519e41cea794524c1eab5807c9eef913285e61d1ee3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "91b9af84f8e074e713281a4b3dd7e7778b2db585626702bb7a0ecbba01afa94b"
+        },
+        "nonvacuity": "There is an identity permutation at every size. There are no additional hypotheses filtering the permutations.",
+        "preparer": "site-publication-321ab762aa6a2bdad648e1c2686a394b22534c24",
+        "reviewer": "site-review-nPVTEB6IfMkLyY2IOIx9UkuELjQ--8p8KYFDe0nwbpk",
+        "source_sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772",
+        "target_digest": "2ccaeb4643acb98f8991a713b38289e87c986f78dd790fdbe4e8e5b1f0b77ee3"
+      },
       "source": {
         "authors": [
           "Peter Mao"
@@ -34,7 +58,7 @@
         "revision": "321ab762aa6a2bdad648e1c2686a394b22534c24",
         "sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2ccaeb4643acb98f8991a713b38289e87c986f78dd790fdbe4e8e5b1f0b77ee3"
     }
   }

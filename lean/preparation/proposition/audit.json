@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The natural number n=0 corresponds to the single permutation on one label.",
+      "clause": "positive-size",
+      "conclusion": "Putting N=n+1 covers all positive sizes.",
+      "definitions": "The order-preserving shift i ↦ i+1 sends Lean indices and values to the paper labels.",
+      "dependencies": "Mathlib Fin and Equiv.Perm encode the finite ordered set and all its bijections.",
+      "hypotheses": "N is positive. There are no restrictions on the permutation.",
+      "nonvacuity": "Each permitted size has an identity permutation.",
+      "quantifiers": "Every positive size N and every permutation of that size.",
+      "scope_and_credit": "The quantifiers cover the full conjecture in Peter Mao’s v1, Table 4, row 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For N=1 the word consists of the only label.",
+      "clause": "canonical-foata-word",
+      "conclusion": "The resulting list is the paper’s Foata word, with the labels shifted by one.",
+      "definitions": "The preceding filter picks each cycle maximum, sorts them increasingly, and concatenates their cycle words.",
+      "dependencies": "Mathlib SameCycle and toList give cycle membership and order. The pinned MaoFoatic equivalence identifies the concatenated word with its one-line permutation.",
+      "hypotheses": "SameCycle is the orbit relation under a permutation. The singleton branch accounts for every fixed point.",
+      "nonvacuity": "The cycles partition the domain, so all labels occur exactly once.",
+      "quantifiers": "For each permutation p and every cycle of p.",
+      "scope_and_credit": "The paper cites the standard Foata bijection. Mao uses it in the proposed row 3 identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On a one-letter word all four maps act trivially.",
+      "clause": "rotation-complement-action",
+      "conclusion": "The inverse is evaluated on that preimage and the final complement gives C∘F⁻¹∘Q²∘F.",
+      "definitions": "The reversed word mapped by Fin.rev implements Q²=C∘R. Fin.revPerm complements the final values.",
+      "dependencies": "The independent Lean build verifies that the rotated word is in the range of the injective foataWord and identifies its invFun value with the pinned Foata inverse.",
+      "hypotheses": "The rotated word contains each label once. Cutting it before each left-to-right maximum recovers its unique Foata preimage.",
+      "nonvacuity": "A reverse-complemented permutation word is again a permutation word, so the inverse is defined on every relevant input.",
+      "quantifiers": "For each p in every positive size.",
+      "scope_and_credit": "The order of the maps follows Definition 2.11 and the Q²–C entry in Mao’s Table 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=1 both terms contribute −1 and the potential is −2.",
+      "clause": "integer-potential",
+      "conclusion": "The potential is exactly −B−K with B=[p(N)=N] and K=[p(N)=1].",
+      "definitions": "Lean 0 represents the first label and Fin.last n represents the last. Both bracket values are integers.",
+      "dependencies": "The equation is over ℤ with Mathlib’s decidable equality on Fin.",
+      "hypotheses": "The endpoints lie in the domain for all n. The extra indicator tests the image of the final position.",
+      "nonvacuity": "The target evaluates the specified function on both permutations for every input.",
+      "quantifiers": "For every permutation, including both p and its image under the action.",
+      "scope_and_credit": "This is Peter Mao’s specified potential in Table 4 row 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N=1 both sides are zero. The independent Lean check specializes wishpool_solution to Fin 1.",
+      "clause": "signed-pointwise-identity",
+      "conclusion": "The target uses the signed difference of the named potential before and after one step.",
+      "definitions": "The left side is the integer difference of first and last fixed-point indicators.",
+      "dependencies": "TrureTuring’s fixed MaoFoaticTableFour.table4_row3 gives the equality after the verified correspondence of the maps.",
+      "hypotheses": "The mesicity constant in row 3 is zero.",
+      "nonvacuity": "The equation applies to all permutations and derives the zero orbit sum by cancellation.",
+      "quantifiers": "The equality is required for every individual permutation.",
+      "scope_and_credit": "Mao v1 records exact checks at N=4,5,6,7. TrureTuring supplies the complete Lean proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "91b9af84f8e074e713281a4b3dd7e7778b2db585626702bb7a0ecbba01afa94b",
+  "repository": "lean4human/L4H-20261208-195430-9C64-MaoFoaticRotationComplementTable4Row3",
+  "reviewer_operation": "site-review-nPVTEB6IfMkLyY2IOIx9UkuELjQ--8p8KYFDe0nwbpk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v1 conjecture introduction, row 3 and caption determine the action, statistic, potential, zero constant and signed pointwise equation. Definitions 2.4 and 2.8–2.11 and Lemma 4.1 supply the precise conventions. The English and Chinese publication text, frozen manuscript and independently fetched Target.lean encode the same quantifiers, definitions and conclusion. The caption records exact checks for sizes 4 through 7. The later TrureTuring proof is credited separately.",
+  "source_digest": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772",
+  "target_id": "proposition"
+}

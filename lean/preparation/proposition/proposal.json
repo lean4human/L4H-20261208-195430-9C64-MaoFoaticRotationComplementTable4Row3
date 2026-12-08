@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $N\\ge 1$ and $p\\in S_N$, acting on $\\{1,\\ldots,N\\}$.",
+      "id": "positive-size",
+      "lean_fragment": "∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $F$ be the Foata bijection obtained by starting each cycle at its maximum, ordering the cycles by increasing maxima, and erasing the parentheses.",
+      "id": "canonical-foata-word",
+      "lean_fragment": "maxima.flatMap fun x => if p x = x then [x] else p.toList x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $Q^2=C\\circ R$ and $T=C\\circ F^{-1}\\circ Q^2\\circ F$.",
+      "id": "rotation-complement-action",
+      "lean_fragment": "(Function.invFun foataWord rotated).trans Fin.revPerm",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the function $f(p)=-B(p)-K(p)$",
+      "id": "integer-potential",
+      "lean_fragment": "-fix p (Fin.last n) - (if p (Fin.last n) = 0 then 1 else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$A(p)-B(p)=f(p)-f(T(p)).$$",
+      "id": "signed-pointwise-identity",
+      "lean_fragment": "MaoTable4Row3.fix p 0 - MaoTable4Row3.fix p (Fin.last n) =\n      MaoTable4Row3.potential p - MaoTable4Row3.potential (MaoTable4Row3.rotationComplement p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-321ab762aa6a2bdad648e1c2686a394b22534c24",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target registers the pointwise identity for all permutations of every positive size. Its canonical cycle word, reverse complementation, inverse Foata map and outer complement follow Definitions 2.4 and 2.8–2.11.",
+      "credit": "Peter Mao proposed the function in Foatic Homomesy, arXiv:2610.40882v1, §7, Table 4 row 3. TrureTuring proved the full identity in MaoFoaticTableFour.table4_row3.",
+      "motivation": "Mao’s Table 4 asks whether a specified telescoping function explains the zero orbit average of the endpoint fixed-point difference under rotation–complement.",
+      "statement": "Let $N\\ge 1$ and $p\\in S_N$, acting on $\\{1,\\ldots,N\\}$. Write $[P]$ for the integer indicator of $P$, and set $A(p)=[p(1)=1]$, $B(p)=[p(N)=N]$, and $K(p)=[p(N)=1]$.\n\nLet $F$ be the Foata bijection obtained by starting each cycle at its maximum, ordering the cycles by increasing maxima, and erasing the parentheses. In one-line notation, let $R$ reverse positions and $C$ replace each value $a$ by $N+1-a$. Put $Q^2=C\\circ R$ and $T=C\\circ F^{-1}\\circ Q^2\\circ F$.\n\nFor the function $f(p)=-B(p)-K(p)$, does the following identity hold for every $N\\ge 1$ and every $p\\in S_N$?\n\n$$A(p)-B(p)=f(p)-f(T(p)).$$",
+      "title": "Mao’s Foatic telescoping conjecture for rotation–complement (Table 4, row 3)"
+    },
+    "zh": {
+      "contribution": "冻结目标登记每个正整数规模、每个排列的逐点恒等式。标准循环词、逆序补置、逆 Foata 映射及末步补置分别对应原文定义。",
+      "credit": "Peter Mao 在《Foatic Homomesy》arXiv:2610.40882v1 第 7 节表 4 第 3 行提出该函数。TrureTuring 的 Lean 定理 MaoFoaticTableFour.table4_row3 证明了完整恒等式。",
+      "motivation": "Mao 在表 4 中询问，指定的望远镜函数能否解释旋转后补置作用下首末不动点指示值之差的零轨道平均。",
+      "statement": "设 $N\\ge 1$，且 $p\\in S_N$ 为 $\\{1,\\ldots,N\\}$ 上的排列。用 $[P]$ 表示命题 $P$ 的整数指示值，定义 $A(p)=[p(1)=1]$、$B(p)=[p(N)=N]$、$K(p)=[p(N)=1]$。\n\n令 $F$ 为 Foata 双射。把每个循环的最大元素放在首位，按各循环的最大元素递增排列，再去掉括号。在单行记法中，$R$ 反转位置顺序，$C$ 把每个值 $a$ 替换为 $N+1-a$。令 $Q^2=C\\circ R$，并令 $T=C\\circ F^{-1}\\circ Q^2\\circ F$。\n\n对函数 $f(p)=-B(p)-K(p)$，以下恒等式是否对每个 $N\\ge 1$ 和每个 $p\\in S_N$ 都成立？\n\n$$A(p)-B(p)=f(p)-f(T(p)).$$",
+      "title": "Mao 的旋转后补置 Foatic 望远镜恒等式猜想（表 4 第 3 行）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-195430-9C64-MaoFoaticRotationComplementTable4Row3",
+  "review_scope": {
+    "boundary_cases": "At N=1 both fixed-point indicators and K are one, all maps fix the unique permutation, and both sides are zero.",
+    "correspondence": {
+      "conclusion": "The integer endpoint difference is the specified signed difference f(p)−f(T(p)) for f=−B−K.",
+      "correspondence": "Fin(n+1) is the ordered label set shifted down by one. The word and inverse on the rotated input agree with the paper definitions.",
+      "definitions": "Definitions 2.4 and 2.8–2.11 fix the canonical cycle word, the indicators and the order of the Foatic action.",
+      "hypotheses": "Any positive size and any permutation on that label set.",
+      "reviewer": "site-review-nPVTEB6IfMkLyY2IOIx9UkuELjQ--8p8KYFDe0nwbpk",
+      "scope": "Full pointwise statement of row 3. The orbit-average statement follows from the telescoping identity.",
+      "source_statement": "Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, §7 pp. 35–36, Table 4 row 3 and caption. https://arxiv.org/html/2610.40882v1#S7.T4.3.4"
+    },
+    "dependencies": "The target imports Mathlib cycle, ordering and finite-reversal definitions. The complete proof was independently compiled with TrureTuring commit 0f32282effa807a75103fd2a4049cebab2bf2f71.",
+    "domains": "All permutations of the finite ordered label sets of positive sizes, with integer statistics.",
+    "nonvacuity": "There is an identity permutation at every size. There are no additional hypotheses filtering the permutations.",
+    "preparer": "site-publication-321ab762aa6a2bdad648e1c2686a394b22534c24",
+    "reviewer": "site-review-nPVTEB6IfMkLyY2IOIx9UkuELjQ--8p8KYFDe0nwbpk",
+    "source_sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772",
+    "target_digest": "2ccaeb4643acb98f8991a713b38289e87c986f78dd790fdbe4e8e5b1f0b77ee3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Mao"
+    ],
+    "locator": "§7, Table 4 row 3 and caption, pp. 35–36. Definitions 2.4 and 2.8–2.11 fix the notation and the order of the maps. Lemma 4.1 fixes the sign of the telescoping identity.",
+    "path": "README.md",
+    "prior_credit": "Peter Mao proposed this explicit telescoping function and reported exact checks at sizes 4, 5, 6 and 7. TrureTuring proved the full pointwise identity for every positive size in MaoFoaticTableFour.table4_row3.",
+    "revision": "321ab762aa6a2bdad648e1c2686a394b22534c24",
+    "sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772"
+  },
+  "source_digest": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772",
+  "sources": {
+    "README.md": {
+      "sha256": "593eb2c1f2d6df132fcdc88ca1cdc1b4928fb02a51cb0883e0e5368dd5bef772"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.GroupTheory.Perm.Cycle.Concrete\nimport Mathlib.Data.Finset.Sort\nimport Mathlib.Data.Fin.Rev\n\n/-- Start each cycle at its maximum, then concatenate the cycles in increasing order\nof their maxima. A fixed point contributes its singleton cycle. -/\ndef MaoTable4Row3.foataWord {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : List (Fin (n + 1)) :=\n  let maxima := (Finset.univ.filter fun x => ∀ y, p.SameCycle x y → y ≤ x).sort (· ≤ ·)\n  maxima.flatMap fun x => if p x = x then [x] else p.toList x\n\n/-- The action Q²–C. Reverse and complement the Foata word, invert the Foata map\non that word, and complement the values of the resulting permutation. -/\nnoncomputable def MaoTable4Row3.rotationComplement {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) :\n    Equiv.Perm (Fin (n + 1)) :=\n  let rotated := (foataWord p).reverse.map Fin.rev\n  (Function.invFun foataWord rotated).trans Fin.revPerm\n\n/-- The integer-valued fixed-point indicator. -/\ndef MaoTable4Row3.fix {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) (i : Fin (n + 1)) : ℤ :=\n  if p i = i then 1 else 0\n\n/-- The proposed telescoping function, with paper labels 1 and N represented by\n0 and Fin.last n. -/\ndef MaoTable4Row3.potential {n : ℕ} (p : Equiv.Perm (Fin (n + 1))) : ℤ :=\n  -fix p (Fin.last n) - (if p (Fin.last n) = 0 then 1 else 0)\n\n/-- Peter Mao, Foatic Homomesy, arXiv:2610.40882v1, Table 4, row 3. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (p : Equiv.Perm (Fin (n + 1))),\n    MaoTable4Row3.fix p 0 - MaoTable4Row3.fix p (Fin.last n) =\n      MaoTable4Row3.potential p - MaoTable4Row3.potential (MaoTable4Row3.rotationComplement p)\n",
+    "state": "preparing",
+    "target_digest": "2ccaeb4643acb98f8991a713b38289e87c986f78dd790fdbe4e8e5b1f0b77ee3"
+  },
+  "target_id": "proposition"
+}
